@@ -1,0 +1,566 @@
+/* 患者端特定样式 */
+
+/* 标签页样式 */
+.tabs {
+    display: flex;
+    gap: 10px;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+    color: #6c757d;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.tab-btn:hover {
+    color: #007bff;
+}
+
+.tab-btn.active {
+    color: #007bff;
+    border-bottom-color: #007bff;
+    font-weight: bold;
+}
+
+.tab-content {
+    padding-top: 20px;
+}
+
+.filter-bar .form-group {
+    margin-right: 15px;
+}
+
+/* 导航栏 */
+.navbar {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.nav-brand i {
+    font-size: 24px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link:hover {
+    background: var(--bg-color);
+    color: var(--primary-color);
+}
+
+.nav-link.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* 页面内容 */
+.page-content {
+    display: none;
+}
+
+.page-content.active {
+    display: block;
+}
+
+.page-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.page-header h2 {
+    font-size: 28px;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.page-header h2 i {
+    color: var(--primary-color);
+    margin-right: 10px;
+}
+
+.page-header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* 表单部分 */
+.form-section {
+    background: var(--bg-color);
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.form-section h3 {
+    font-size: 20px;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.required {
+    color: var(--danger-color);
+}
+
+/* 科室网格 */
+.dept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.dept-card {
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dept-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.dept-card.selected {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: white;
+}
+
+.dept-card i {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.dept-card.selected i {
+    color: white;
+}
+
+.dept-card .dept-name {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* 排班网格 */
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.schedule-card {
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.schedule-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow);
+}
+
+.schedule-card.selected {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+    color: white;
+}
+
+.schedule-card.full {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.doctor-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.doctor-name {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.doctor-title {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.schedule-card.selected .doctor-title {
+    background: white;
+    color: var(--primary-color);
+}
+
+.schedule-details {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.schedule-card.selected .schedule-details {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.schedule-details div {
+    margin: 5px 0;
+}
+
+.available-count {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+    text-align: right;
+}
+
+.schedule-card.selected .available-count {
+    border-top-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 表单操作按钮 */
+.form-actions {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn-lg {
+    padding: 15px 50px;
+    font-size: 18px;
+}
+
+/* 筛选栏 */
+.filter-bar {
+    background: var(--bg-color);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.filter-bar .form-group {
+    flex: 1;
+    min-width: 200px;
+    margin-bottom: 0;
+}
+
+/* 列表容器 */
+.list-container {
+    display: grid;
+    gap: 20px;
+}
+
+/* 预约卡片 */
+.appointment-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.appointment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.appointment-id {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.appointment-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-item i {
+    color: var(--primary-color);
+}
+
+.info-label {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.info-value {
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.appointment-actions {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 10px;
+}
+
+.btn-sm {
+    padding: 6px 15px;
+    font-size: 14px;
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #cf1322;
+}
+
+/* 就诊记录卡片 */
+.visit-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.visit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.visit-date {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.visit-body {
+    background: var(--bg-color);
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.visit-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.medical-info {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.medical-item {
+    margin-bottom: 10px;
+}
+
+.medical-label {
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.medical-content {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* 个人信息卡片 */
+.profile-card {
+    background: var(--bg-color);
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.profile-card h3 {
+    font-size: 20px;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+/* 空状态 */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-secondary);
+}
+
+.empty-state i {
+    font-size: 64px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.empty-state p {
+    font-size: 16px;
+}
+
+/* 就诊记录详细样式 */
+.visit-header {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e8e8e8;
+}
+
+.visit-details {
+    margin: 15px 0;
+}
+
+.detail-row {
+    padding: 8px 0;
+    line-height: 1.8;
+}
+
+.detail-row i {
+    color: #007bff;
+    margin-right: 8px;
+    width: 20px;
+}
+
+.detail-row strong {
+    color: #333;
+    margin-right: 8px;
+}
+
+.diagnosis-box {
+    background: #e6f7ff;
+    padding: 12px;
+    border-radius: 5px;
+    border-left: 4px solid #1890ff;
+    margin: 10px 0;
+}
+
+.treatment-box {
+    background: #f6ffed;
+    padding: 12px;
+    border-radius: 5px;
+    border-left: 4px solid #52c41a;
+    margin: 10px 0;
+}
+
+.fee-box {
+    background: #fff7e6;
+    padding: 12px;
+    border-radius: 5px;
+    border-left: 4px solid #fa8c16;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.visit-actions {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #e8e8e8;
+    display: flex;
+    gap: 10px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-menu {
+        margin-top: 15px;
+        flex-direction: column;
+    }
+
+    .nav-link {
+        justify-content: center;
+    }
+
+    .dept-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+
+    .schedule-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+    }
+
+    .filter-bar .form-group {
+        width: 100%;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+

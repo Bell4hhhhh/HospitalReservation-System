@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理端 - 社区医院门诊管理系统</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-hospital"></i>
+                <span>管理控制台</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> 数据看板
+                </a>
+                <a href="#" class="nav-link" data-page="schedules">
+                    <i class="fas fa-calendar-alt"></i> 排班管理
+                </a>
+                <a href="#" class="nav-link" data-page="statistics">
+                    <i class="fas fa-chart-bar"></i> 统计报表
+                </a>
+                <a href="#" class="nav-link" data-page="doctors">
+                    <i class="fas fa-user-md"></i> 医生管理
+                </a>
+                <a href="#" class="nav-link" data-page="clinics">
+                    <i class="fas fa-door-open"></i> 诊室管理
+                </a>
+                <a href="#" class="nav-link" data-page="employees">
+                    <i class="fas fa-users"></i> 员工管理
+                </a>
+                <a href="../index.html" class="nav-link">
+                    <i class="fas fa-home"></i> 返回首页
+                </a>
+            </div>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 数据看板页面 -->
+            <div id="dashboard-page" class="page-content active">
+                <div class="page-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> 数据看板</h2>
+                    <p>实时监控门诊运营数据</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="stat-card card-blue">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="today-visits">0</h3>
+                            <p>今日就诊人次</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card card-green">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="today-revenue">¥0.00</h3>
+                            <p>今日收入</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card card-orange">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="waiting-count">0</h3>
+                            <p>待就诊人数</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card card-purple">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="today-appointments">0</h3>
+                            <p>今日预约数</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>近7天就诊趋势</h3>
+                        <div id="visit-trend-chart" class="chart-placeholder">
+                            <canvas id="trendCanvas"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>今日科室就诊分布</h3>
+                        <div id="dept-distribution-chart" class="chart-placeholder">
+                            <canvas id="deptCanvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 排班管理页面 -->
+            <div id="schedules-page" class="page-content">
+                <div class="page-header">
+                    <h2><i class="fas fa-calendar-alt"></i> 排班管理</h2>
+                    <p>管理医生排班信息</p>
+                    <button class="btn btn-primary" onclick="showAddScheduleModal()">
+                        <i class="fas fa-plus"></i> 新增排班
+                    </button>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label>科室</label>
+                        <select class="form-control" id="schedule-dept-filter">
+                            <option value="">全部科室</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>日期</label>
+                        <input type="date" class="form-control" id="schedule-date-filter">
+                    </div>
+                    <button class="btn btn-primary" id="btn-filter-schedules">
+                        <i class="fas fa-search"></i> 查询
+                    </button>
+                </div>
+
+                <div id="schedules-list" class="table-container">
+                    <!-- 排班列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+
+            <!-- 统计报表页面 -->
+            <div id="statistics-page" class="page-content">
+                <div class="page-header">
+                    <h2><i class="fas fa-chart-bar"></i> 统计报表</h2>
+                    <p>查看各类统计分析报表</p>
+                </div>
+
+                <div class="stats-tabs">
+                    <button class="stats-tab active" data-tab="revenue">收入统计</button>
+                    <button class="stats-tab" data-tab="department">科室统计</button>
+                    <button class="stats-tab" data-tab="doctor">医生工作量</button>
+                </div>
+
+                <div class="stats-filter">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>开始日期</label>
+                            <input type="date" class="form-control" id="stats-start-date">
+                        </div>
+                        <div class="form-group">
+                            <label>结束日期</label>
+                            <input type="date" class="form-control" id="stats-end-date">
+                        </div>
+                        <button class="btn btn-primary" id="btn-load-stats">
+                            <i class="fas fa-sync"></i> 生成报表
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 收入统计 -->
+                <div id="revenue-stats" class="stats-content active">
+                    <div id="revenue-table" class="table-container">
+                        <!-- 收入统计表格 -->
+                    </div>
+                </div>
+
+                <!-- 科室统计 -->
+                <div id="department-stats" class="stats-content">
+                    <div id="department-table" class="table-container">
+                        <!-- 科室统计表格 -->
+                    </div>
+                </div>
+
+                <!-- 医生工作量统计 -->
+                <div id="doctor-stats" class="stats-content">
+                    <div id="doctor-table" class="table-container">
+                        <!-- 医生统计表格 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 医生管理页面 -->
+            <div id="doctors-page" class="page-content">
+                <div class="page-header">
+                    <h2><i class="fas fa-user-md"></i> 医生管理</h2>
+                    <p>查看和管理医生信息</p>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label>科室</label>
+                        <select class="form-control" id="doctor-dept-filter">
+                            <option value="">全部科室</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="btn-filter-doctors">
+                        <i class="fas fa-search"></i> 查询
+                    </button>
+                </div>
+
+                <div id="doctors-list" class="table-container">
+                    <!-- 医生列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+
+            <!-- 员工管理页面 -->
+            <!-- 诊室管理页面 -->
+            <div id="clinics-page" class="page-content">
+                <div class="page-header">
+                    <h2><i class="fas fa-door-open"></i> 诊室管理</h2>
+                    <p>管理诊室信息和状态</p>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label>科室</label>
+                        <select class="form-control" id="clinic-dept-filter">
+                            <option value="">全部科室</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="btn-filter-clinics">
+                        <i class="fas fa-search"></i> 查询
+                    </button>
+                    <button class="btn btn-success" onclick="showAddClinicModal()">
+                        <i class="fas fa-plus"></i> 新增诊室
+                    </button>
+                </div>
+
+                <div id="clinics-list" class="table-container">
+                    <!-- 诊室列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+
+            <!-- 员工管理页面 -->
+            <div id="employees-page" class="page-content">
+                <div class="page-header">
+                    <h2><i class="fas fa-users"></i> 员工管理</h2>
+                    <p>查看和管理员工信息</p>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label>岗位</label>
+                        <select class="form-control" id="employee-position-filter">
+                            <option value="">全部岗位</option>
+                            <option value="前台">前台</option>
+                            <option value="护士">护士</option>
+                            <option value="药剂师">药剂师</option>
+                            <option value="管理员">管理员</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="btn-filter-employees">
+                        <i class="fas fa-search"></i> 查询
+                    </button>
+                </div>
+
+                <div id="employees-list" class="table-container">
+                    <!-- 员工列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 新增排班模态框 -->
+    <div id="add-schedule-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>新增排班</h3>
+                <button class="btn-close" onclick="closeAddScheduleModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>选择医生 <span class="required">*</span></label>
+                    <select class="form-control" id="modal-doctor-id">
+                        <option value="">请选择医生</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>选择诊室 <span class="required">*</span></label>
+                    <select class="form-control" id="modal-clinic-id">
+                        <option value="">请选择诊室</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>日期 <span class="required">*</span></label>
+                    <input type="date" class="form-control" id="modal-schedule-date">
+                </div>
+                <div class="form-group">
+                    <label>时间段 <span class="required">*</span></label>
+                    <select class="form-control" id="modal-time-slot">
+                        <option value="上午">上午</option>
+                        <option value="下午">下午</option>
+                        <option value="晚上">晚上</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>最大接诊数</label>
+                    <input type="number" class="form-control" id="modal-max-patients" value="30">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddScheduleModal()">取消</button>
+                <button class="btn btn-primary" onclick="submitAddSchedule()">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑排班模态框 -->
+    <div id="edit-schedule-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>编辑排班</h3>
+                <button class="btn-close" onclick="closeEditScheduleModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-schedule-id">
+                <div class="form-group">
+                    <label>选择医生 <span class="required">*</span></label>
+                    <select class="form-control" id="edit-schedule-doctor">
+                        <option value="">请选择医生</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>选择诊室 <span class="required">*</span></label>
+                    <select class="form-control" id="edit-schedule-clinic">
+                        <option value="">请选择诊室</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>日期 <span class="required">*</span></label>
+                    <input type="date" class="form-control" id="edit-schedule-date">
+                </div>
+                <div class="form-group">
+                    <label>时间段 <span class="required">*</span></label>
+                    <select class="form-control" id="edit-schedule-time-slot">
+                        <option value="上午">上午</option>
+                        <option value="下午">下午</option>
+                        <option value="晚上">晚上</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>最大接诊数</label>
+                    <input type="number" class="form-control" id="edit-schedule-max-patients" value="30">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditScheduleModal()">取消</button>
+                <button class="btn btn-primary" onclick="submitEditSchedule()">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增诊室模态框 -->
+    <div id="add-clinic-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>新增诊室</h3>
+                <button class="btn-close" onclick="closeAddClinicModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>诊室编号 <span class="required">*</span></label>
+                    <input type="text" class="form-control" id="modal-clinic-no" placeholder="例如：101">
+                </div>
+                <div class="form-group">
+                    <label>所属科室 <span class="required">*</span></label>
+                    <select class="form-control" id="modal-clinic-dept">
+                        <option value="">请选择科室</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>诊室位置</label>
+                    <input type="text" class="form-control" id="modal-clinic-location" placeholder="例如：1号楼2层101室">
+                </div>
+                <div class="form-group">
+                    <label>状态</label>
+                    <select class="form-control" id="modal-clinic-status">
+                        <option value="开放">开放</option>
+                        <option value="关闭">关闭</option>
+                        <option value="维护中">维护中</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddClinicModal()">取消</button>
+                <button class="btn btn-primary" onclick="submitAddClinic()">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑诊室模态框 -->
+    <div id="edit-clinic-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>编辑诊室</h3>
+                <button class="btn-close" onclick="closeEditClinicModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-clinic-id">
+                <div class="form-group">
+                    <label>诊室编号 <span class="required">*</span></label>
+                    <input type="text" class="form-control" id="edit-clinic-no">
+                </div>
+                <div class="form-group">
+                    <label>所属科室 <span class="required">*</span></label>
+                    <select class="form-control" id="edit-clinic-dept">
+                        <option value="">请选择科室</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>诊室位置</label>
+                    <input type="text" class="form-control" id="edit-clinic-location">
+                </div>
+                <div class="form-group">
+                    <label>状态</label>
+                    <select class="form-control" id="edit-clinic-status">
+                        <option value="开放">开放</option>
+                        <option value="关闭">关闭</option>
+                        <option value="维护中">维护中</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditClinicModal()">取消</button>
+                <button class="btn btn-primary" onclick="submitEditClinic()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑员工模态框 -->
+    <div id="edit-employee-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>编辑员工信息</h3>
+                <button class="btn-close" onclick="closeEditEmployeeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-employee-id">
+                <div class="form-group">
+                    <label>员工姓名</label>
+                    <input type="text" class="form-control" id="edit-employee-name" disabled>
+                </div>
+                <div class="form-group">
+                    <label>联系电话</label>
+                    <input type="tel" class="form-control" id="edit-employee-phone" placeholder="请输入联系电话">
+                </div>
+                <div class="form-group">
+                    <label>工作状态</label>
+                    <select class="form-control" id="edit-employee-status">
+                        <option value="在职">在职</option>
+                        <option value="离职">离职</option>
+                        <option value="休假">休假</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditEmployeeModal()">取消</button>
+                <button class="btn btn-primary" onclick="submitEditEmployee()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑医生模态框 -->
+    <div id="edit-doctor-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>编辑医生信息</h3>
+                <button class="btn-close" onclick="closeEditDoctorModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-doctor-id">
+                <div class="form-group">
+                    <label>医生姓名 <span class="required">*</span></label>
+                    <input type="text" class="form-control" id="edit-doctor-name" placeholder="请输入医生姓名">
+                </div>
+                <div class="form-group">
+                    <label>职称 <span class="required">*</span></label>
+                    <select class="form-control" id="edit-doctor-title">
+                        <option value="住院医师">住院医师</option>
+                        <option value="主治医师">主治医师</option>
+                        <option value="副主任医师">副主任医师</option>
+                        <option value="主任医师">主任医师</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>所属科室 <span class="required">*</span></label>
+                    <select class="form-control" id="edit-doctor-dept">
+                        <option value="">请选择科室</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>擅长领域</label>
+                    <textarea class="form-control" id="edit-doctor-specialization" rows="3" placeholder="请输入擅长领域"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>联系电话</label>
+                    <input type="tel" class="form-control" id="edit-doctor-phone" placeholder="请输入联系电话">
+                </div>
+                <div class="form-group">
+                    <label>工作状态</label>
+                    <select class="form-control" id="edit-doctor-status">
+                        <option value="在职">在职</option>
+                        <option value="休假">休假</option>
+                        <option value="离职">离职</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditDoctorModal()">取消</button>
+                <button class="btn btn-primary" onclick="submitEditDoctor()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- API配置 -->
+    <script>
+        const API_BASE_URL = 'http://localhost:5000/api';
+    </script>
+    <script src="../js/common.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
+

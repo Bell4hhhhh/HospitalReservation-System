@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>患者端 - 社区医院门诊管理系统</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/patient.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-hospital"></i>
+                <span>患者端</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" data-page="appointment">
+                    <i class="fas fa-calendar-plus"></i> 预约挂号
+                </a>
+                <a href="#" class="nav-link" data-page="my-records">
+                    <i class="fas fa-folder-open"></i> 我的记录
+                </a>
+                <a href="#" class="nav-link" data-page="profile">
+                    <i class="fas fa-user"></i> 个人信息
+                </a>
+                <a href="../index.html" class="nav-link">
+                    <i class="fas fa-home"></i> 返回首页
+                </a>
+            </div>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 预约挂号页面 -->
+            <div id="appointment-page" class="page-content active">
+                <div class="page-header">
+                    <h2><i class="fas fa-calendar-plus"></i> 预约挂号</h2>
+                    <p>选择科室、医生和时间，轻松预约挂号</p>
+                </div>
+
+                <div class="appointment-form">
+                    <div class="form-section">
+                        <h3>患者信息</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>姓名 <span class="required">*</span></label>
+                                <input type="text" class="form-control" id="patient-name" placeholder="请输入姓名">
+                            </div>
+                            <div class="form-group">
+                                <label>联系电话 <span class="required">*</span></label>
+                                <input type="tel" class="form-control" id="patient-phone" placeholder="请输入联系电话">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>选择科室</h3>
+                        <div id="department-list" class="dept-grid">
+                            <!-- 科室列表将通过JavaScript动态加载 -->
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>选择日期和医生</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>就诊日期 <span class="required">*</span></label>
+                                <input type="date" class="form-control" id="visit-date">
+                            </div>
+                            <div class="form-group">
+                                <label>时间段 <span class="required">*</span></label>
+                                <select class="form-control" id="time-slot">
+                                    <option value="">请选择时间段</option>
+                                    <option value="上午">上午</option>
+                                    <option value="下午">下午</option>
+                                    <option value="晚上">晚上</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="schedule-list" class="schedule-grid">
+                            <!-- 排班信息将通过JavaScript动态加载 -->
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>备注信息</h3>
+                        <div class="form-group">
+                            <label>症状描述</label>
+                            <textarea class="form-control" id="symptoms" rows="4" placeholder="请简单描述您的症状（选填）"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-primary btn-lg" id="submit-appointment">
+                            <i class="fas fa-check"></i> 提交预约
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 预约信息表格 -->
+                <div id="appointment-result" style="display: none; margin-top: 30px;">
+                    <div class="form-section">
+                        <h3><i class="fas fa-check-circle" style="color: var(--success-color);"></i> 预约成功</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>预约ID</th>
+                                        <th>患者姓名</th>
+                                        <th>科室</th>
+                                        <th>医生</th>
+                                        <th>就诊日期</th>
+                                        <th>时间段</th>
+                                        <th>诊室</th>
+                                        <th>状态</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointment-result-body">
+                                    <!-- 预约信息将通过JavaScript动态填充 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 我的记录页面（整合预约和就诊记录） -->
+            <div id="my-records-page" class="page-content">
+                <div class="page-header">
+                    <h2><i class="fas fa-folder-open"></i> 我的记录</h2>
+                    <p>查看您的预约和就诊记录</p>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label>患者姓名</label>
+                        <input type="text" class="form-control" id="search-name" placeholder="请输入姓名">
+                    </div>
+                    <div class="form-group">
+                        <label>联系电话</label>
+                        <input type="tel" class="form-control" id="search-phone-unified" placeholder="请输入电话号码">
+                    </div>
+                    <button class="btn btn-primary" id="search-records">
+                        <i class="fas fa-search"></i> 查询我的记录
+                    </button>
+                </div>
+
+                <!-- 患者信息卡片 -->
+                <div id="patient-info-card" style="display: none; margin-bottom: 20px;">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-user"></i> 患者信息</h5>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <strong>姓名：</strong><span id="patient-name-display"></span>
+                                </div>
+                                <div class="col-md-3">
+                                    <strong>性别：</strong><span id="patient-gender-display"></span>
+                                </div>
+                                <div class="col-md-3">
+                                    <strong>电话：</strong><span id="patient-phone-display"></span>
+                                </div>
+                                <div class="col-md-3">
+                                    <strong>医保类型：</strong><span id="patient-insurance-display"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 标签页切换 -->
+                <div class="tabs" style="margin-bottom: 20px;">
+                    <button class="tab-btn active" onclick="switchTab('appointments')">
+                        <i class="fas fa-calendar-check"></i> 预约记录
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('visits')">
+                        <i class="fas fa-file-medical"></i> 就诊记录
+                    </button>
+                </div>
+
+                <!-- 预约记录列表 -->
+                <div id="appointments-list-unified" class="list-container tab-content active">
+                    <p class="text-muted">请输入姓名和电话查询您的记录</p>
+                </div>
+
+                <!-- 就诊记录列表 -->
+                <div id="visits-list-unified" class="list-container tab-content" style="display: none;">
+                    <p class="text-muted">请输入姓名和电话查询您的记录</p>
+                </div>
+            </div>
+
+            <!-- 个人信息页面 -->
+            <div id="profile-page" class="page-content">
+                <div class="page-header">
+                    <h2><i class="fas fa-user"></i> 个人信息</h2>
+                    <p>管理您的个人资料</p>
+                </div>
+
+                <div class="profile-card">
+                    <h3>基本信息</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>姓名 <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="profile-name" placeholder="请输入姓名">
+                        </div>
+                        <div class="form-group">
+                            <label>性别 <span class="required">*</span></label>
+                            <select class="form-control" id="profile-gender">
+                                <option value="">请选择性别</option>
+                                <option value="男">男</option>
+                                <option value="女">女</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>身份证号</label>
+                            <input type="text" class="form-control" id="profile-idcard" placeholder="请输入身份证号">
+                        </div>
+                        <div class="form-group">
+                            <label>联系电话 <span class="required">*</span></label>
+                            <input type="tel" class="form-control" id="profile-phone" placeholder="请输入联系电话">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>出生日期</label>
+                            <input type="date" class="form-control" id="profile-birthdate">
+                        </div>
+                        <div class="form-group">
+                            <label>医保类型</label>
+                            <select class="form-control" id="profile-insurance">
+                                <option value="自费">自费</option>
+                                <option value="城镇职工医保">城镇职工医保</option>
+                                <option value="城乡居民医保">城乡居民医保</option>
+                                <option value="其他医保">其他医保</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>家庭住址</label>
+                        <input type="text" class="form-control" id="profile-address" placeholder="请输入家庭住址">
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" id="save-profile">
+                            <i class="fas fa-save"></i> 保存信息
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- API配置 -->
+    <script>
+        const API_BASE_URL = 'http://localhost:5000/api';
+    </script>
+    <script src="../js/common.js?v=2"></script>
+    <script src="js/patient.js?v=2"></script>
+</body>
+</html>
+

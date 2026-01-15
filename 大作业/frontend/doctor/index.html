@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医生端 - 社区医院门诊管理系统</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/doctor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-user-md"></i>
+                <span>医生工作台</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" data-page="patients">
+                    <i class="fas fa-users"></i> 我的患者
+                </a>
+                <a href="#" class="nav-link" data-page="diagnosis-prescription">
+                    <i class="fas fa-stethoscope"></i> 诊疗记录
+                </a>
+                <a href="#" class="nav-link" data-page="schedule">
+                    <i class="fas fa-calendar"></i> 我的排班
+                </a>
+                <a href="../index.html" class="nav-link">
+                    <i class="fas fa-home"></i> 返回首页
+                </a>
+            </div>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 我的患者列表 -->
+            <div id="patients-page" class="page-content active">
+                <div class="page-header">
+                    <h2><i class="fas fa-users"></i> 我的患者</h2>
+                    <p>查看今日待诊患者和就诊队列</p>
+                </div>
+
+                <div class="doctor-info-card">
+                    <h3>医生信息</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>医生ID或姓名</label>
+                            <input type="text" class="form-control" id="doctor-search" placeholder="请输入医生ID或姓名">
+                        </div>
+                        <button class="btn btn-primary btn-sm" id="btn-load-doctor">
+                            <i class="fas fa-check"></i> 确认
+                        </button>
+                    </div>
+                    <div id="doctor-info" style="display: none;">
+                        <p><strong>医生ID：</strong><span id="info-doctor-id"></span></p>
+                        <p><strong>姓名：</strong><span id="info-doctor-name"></span></p>
+                        <p><strong>职称：</strong><span id="info-doctor-title"></span></p>
+                        <p><strong>科室：</strong><span id="info-doctor-dept"></span></p>
+                    </div>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label>日期</label>
+                        <input type="date" class="form-control" id="filter-date">
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select class="form-control" id="filter-status">
+                            <option value="">全部</option>
+                            <option value="等待中">等待中</option>
+                            <option value="就诊中">就诊中</option>
+                            <option value="已完成">已完成</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="btn-load-patients">
+                        <i class="fas fa-search"></i> 查询
+                    </button>
+                </div>
+
+                <div id="patients-list" class="table-container">
+                    <!-- 患者列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+
+            <!-- 诊疗记录和处方管理页面（合并） -->
+            <div id="diagnosis-prescription-page" class="page-content">
+                <div class="page-header">
+                    <h2><i class="fas fa-stethoscope"></i> 诊疗记录与处方管理</h2>
+                    <p>填写患者诊断、医嘱信息和开具处方</p>
+                </div>
+
+                <!-- 共享的就诊ID输入区域 -->
+                <div class="form-section" style="margin-bottom: 20px;">
+                    <h3>选择患者</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>就诊ID <span class="required">*</span></label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="shared-visit-id" placeholder="请输入就诊ID">
+                                <button class="btn btn-primary" id="btn-load-shared-visit">
+                                    <i class="fas fa-sync"></i> 加载
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="shared-patient-info" style="display: none;">
+                        <div class="patient-card">
+                            <h4>患者信息</h4>
+                            <div class="info-grid">
+                                <div><strong>姓名：</strong><span id="shared-patient-name"></span></div>
+                                <div><strong>性别：</strong><span id="shared-patient-gender"></span></div>
+                                <div><strong>年龄：</strong><span id="shared-patient-age"></span></div>
+                                <div><strong>电话：</strong><span id="shared-patient-phone"></span></div>
+                                <div><strong>医保：</strong><span id="shared-patient-insurance"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 操作按钮区域（加载就诊信息后显示） -->
+                <div class="form-actions" id="diagnosis-actions" style="display: none; margin-top: 20px;">
+                    <button class="btn btn-success btn-lg" id="btn-start-diagnosis">
+                        <i class="fas fa-play"></i> 开始就诊
+                    </button>
+                    <button class="btn btn-primary btn-lg" id="btn-save-diagnosis">
+                        <i class="fas fa-save"></i> 保存诊疗
+                    </button>
+                    <button class="btn btn-warning btn-lg" id="btn-complete-diagnosis">
+                        <i class="fas fa-check"></i> 完成就诊
+                    </button>
+                </div>
+
+                <!-- 标签页切换（默认隐藏，点击开始就诊后显示） -->
+                <div class="tabs" id="diagnosis-prescription-tabs" style="margin-bottom: 20px; display: none;">
+                    <button class="tab-btn active" onclick="switchDoctorTab('diagnosis')">
+                        <i class="fas fa-stethoscope"></i> 诊疗记录
+                    </button>
+                    <button class="tab-btn" onclick="switchDoctorTab('prescription')">
+                        <i class="fas fa-prescription"></i> 处方管理
+                    </button>
+                </div>
+
+                <!-- 诊疗记录标签页内容（默认隐藏，点击开始就诊后显示） -->
+                <div id="diagnosis-tab-content" class="tab-content" style="display: none;">
+                    <div class="diagnosis-form">
+                        <div class="form-section" id="diagnosis-section" style="display: none;">
+                            <h3>诊疗信息</h3>
+                            <div class="form-group">
+                                <label>主诉 <span class="required">*</span></label>
+                                <textarea class="form-control" id="chief-complaint" rows="3" placeholder="患者的主要症状描述"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>诊断结果 <span class="required">*</span></label>
+                                <textarea class="form-control" id="diagnosis" rows="4" placeholder="疾病诊断"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>医嘱 <span class="required">*</span></label>
+                                <textarea class="form-control" id="treatment-advice" rows="4" placeholder="治疗建议、用药指导、注意事项等"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 处方管理标签页内容（默认隐藏，点击开始就诊后显示） -->
+                <div id="prescription-tab-content" class="tab-content" style="display: none;">
+                    <div class="prescription-form">
+                        <div class="form-section" id="presc-patient-info-section" style="display: none;">
+                            <h3>就诊信息</h3>
+                            <div class="alert alert-info">
+                                <p><strong>患者：</strong><span id="presc-patient-name"></span></p>
+                                <p><strong>诊断：</strong><span id="presc-diagnosis"></span></p>
+                            </div>
+                        </div>
+
+                        <div class="form-section" id="medicine-section" style="display: none;">
+                            <h3>添加药品</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>药品名称</label>
+                                    <input type="text" class="form-control" id="medicine-name" placeholder="药品名称">
+                                </div>
+                                <div class="form-group">
+                                    <label>规格</label>
+                                    <input type="text" class="form-control" id="medicine-spec" placeholder="如：100mg*30片">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>数量</label>
+                                    <input type="number" class="form-control" id="medicine-quantity" value="1">
+                                </div>
+                                <div class="form-group">
+                                    <label>单价（元）</label>
+                                    <input type="number" class="form-control" id="medicine-price" step="0.01" value="0.00">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>用法用量</label>
+                                <textarea class="form-control" id="medicine-dosage" rows="2" placeholder="每次1片，每日3次，饭后服用"></textarea>
+                            </div>
+                            <button class="btn btn-success" id="btn-add-medicine">
+                                <i class="fas fa-plus"></i> 添加药品
+                            </button>
+                        </div>
+
+                        <div id="medicine-list" style="display: none;">
+                            <h3>处方明细</h3>
+                            <table class="medicine-table">
+                                <thead>
+                                    <tr>
+                                        <th>药品名称</th>
+                                        <th>规格</th>
+                                        <th>数量</th>
+                                        <th>单价</th>
+                                        <th>金额</th>
+                                        <th>用法用量</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="medicine-tbody">
+                                </tbody>
+                            </table>
+                            <div class="prescription-total">
+                                <strong>处方总金额：</strong><span id="prescription-total">0.00</span> 元
+                            </div>
+                        </div>
+
+                        <div class="form-actions" id="prescription-actions" style="display: none;">
+                            <button class="btn btn-primary btn-lg" id="btn-save-prescription">
+                                <i class="fas fa-save"></i> 保存处方
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 我的排班页面 -->
+            <div id="schedule-page" class="page-content">
+                <div class="page-header">
+                    <h2><i class="fas fa-calendar"></i> 我的排班</h2>
+                    <p>查看个人排班安排</p>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label>开始日期</label>
+                        <input type="date" class="form-control" id="schedule-start-date">
+                    </div>
+                    <div class="form-group">
+                        <label>结束日期</label>
+                        <input type="date" class="form-control" id="schedule-end-date">
+                    </div>
+                    <button class="btn btn-primary" id="btn-load-schedules">
+                        <i class="fas fa-search"></i> 查询
+                    </button>
+                </div>
+
+                <div id="schedule-list" class="table-container">
+                    <!-- 排班列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- API配置 -->
+    <script>
+        const API_BASE_URL = 'http://localhost:5000/api';
+    </script>
+    <script src="../js/common.js"></script>
+    <script src="js/doctor.js"></script>
+</body>
+</html>
+

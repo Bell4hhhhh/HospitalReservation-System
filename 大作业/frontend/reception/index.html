@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>前台端 - 社区医院门诊管理系统</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/reception.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-hospital"></i>
+                <span>前台工作台</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" data-page="register">
+                    <i class="fas fa-user-plus"></i> 患者登记
+                </a>
+                <a href="#" class="nav-link" data-page="visits">
+                    <i class="fas fa-list-ul"></i> 就诊列表
+                </a>
+                <a href="#" class="nav-link" data-page="appointments">
+                    <i class="fas fa-calendar-check"></i> 预约管理
+                </a>
+                <a href="#" class="nav-link" data-page="payment">
+                    <i class="fas fa-dollar-sign"></i> 收费结算
+                </a>
+                <a href="../index.html" class="nav-link">
+                    <i class="fas fa-home"></i> 返回首页
+                </a>
+            </div>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 患者登记页面 -->
+            <div id="register-page" class="page-content active">
+                <div class="page-header">
+                    <h2><i class="fas fa-user-plus"></i> 患者到院登记</h2>
+                    <p>办理患者到院手续，进行挂号登记</p>
+                </div>
+
+                <div class="register-form">
+                    <div class="form-section">
+                        <h3>患者信息</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>查找患者</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="search-patient" placeholder="输入姓名或电话">
+                                    <button class="btn btn-primary" id="btn-search-patient">
+                                        <i class="fas fa-search"></i> 查找
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="patient-info" class="patient-info-card" style="display: none;">
+                            <div class="info-row">
+                                <span>姓名：</span><strong id="info-name"></strong>
+                                <span>性别：</span><strong id="info-gender"></strong>
+                                <span>电话：</span><strong id="info-phone"></strong>
+                            </div>
+                            <div class="info-row">
+                                <span>医保类型：</span><strong id="info-insurance"></strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>预约信息（可选）</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>预约ID</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="appointment-id" placeholder="如有预约请输入预约ID">
+                                    <button class="btn btn-secondary" id="btn-load-appointment">
+                                        <i class="fas fa-sync"></i> 加载
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="appointment-info" style="display: none;">
+                            <div class="alert alert-info">
+                                <p><strong>预约信息：</strong></p>
+                                <p id="appointment-details"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section" id="manual-register" style="display: none;">
+                        <h3>直接挂号信息</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>选择科室 <span class="required">*</span></label>
+                                <select class="form-control" id="dept-select">
+                                    <option value="">请选择科室</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>选择医生 <span class="required">*</span></label>
+                                <select class="form-control" id="doctor-select">
+                                    <option value="">请先选择科室</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>选择诊室 <span class="required">*</span></label>
+                                <select class="form-control" id="clinic-select">
+                                    <option value="">请先选择科室</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-success btn-lg" id="btn-register">
+                            <i class="fas fa-check"></i> 确认登记
+                        </button>
+                        <button class="btn btn-secondary btn-lg" id="btn-reset">
+                            <i class="fas fa-redo"></i> 重置
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 就诊列表页面 -->
+            <div id="visits-page" class="page-content">
+                <div class="page-header">
+                    <h2><i class="fas fa-list-ul"></i> 就诊列表</h2>
+                    <p>查看和管理当前就诊患者</p>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label>日期</label>
+                        <input type="date" class="form-control" id="filter-date">
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select class="form-control" id="filter-status">
+                            <option value="">全部</option>
+                            <option value="等待中">等待中</option>
+                            <option value="就诊中">就诊中</option>
+                            <option value="已完成">已完成</option>
+                            <option value="已离院">已离院</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>搜索</label>
+                        <input type="text" class="form-control" id="filter-search" placeholder="患者姓名或电话">
+                    </div>
+                    <button class="btn btn-primary" id="btn-filter-visits">
+                        <i class="fas fa-search"></i> 查询
+                    </button>
+                </div>
+
+                <div id="visits-list" class="table-container">
+                    <!-- 就诊列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+
+            <!-- 预约管理页面 -->
+            <div id="appointments-page" class="page-content">
+                <div class="page-header">
+                    <h2><i class="fas fa-calendar-check"></i> 预约管理</h2>
+                    <p>查看和处理患者预约</p>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label>日期</label>
+                        <input type="date" class="form-control" id="apt-filter-date">
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select class="form-control" id="apt-filter-status">
+                            <option value="">全部</option>
+                            <option value="待确认">待确认</option>
+                            <option value="已确认">已确认</option>
+                            <option value="已取消">已取消</option>
+                            <option value="已完成">已完成</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="btn-filter-appointments">
+                        <i class="fas fa-search"></i> 查询
+                    </button>
+                </div>
+
+                <div id="appointments-list" class="table-container">
+                    <!-- 预约列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+
+            <!-- 收费结算页面 -->
+            <div id="payment-page" class="page-content">
+                <div class="page-header">
+                    <h2><i class="fas fa-dollar-sign"></i> 收费结算</h2>
+                    <p>办理患者缴费手续</p>
+                </div>
+
+                <div class="payment-form">
+                    <div class="form-section">
+                        <h3>就诊信息</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>就诊ID <span class="required">*</span></label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="visit-id" placeholder="请输入就诊ID">
+                                    <button class="btn btn-primary" id="btn-load-visit">
+                                        <i class="fas fa-sync"></i> 加载
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="visit-info" style="display: none;">
+                            <div class="alert alert-info">
+                                <p><strong>患者：</strong><span id="visit-patient-name"></span></p>
+                                <p><strong>医生：</strong><span id="visit-doctor-name"></span></p>
+                                <p><strong>科室：</strong><span id="visit-dept-name"></span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section" id="fee-section" style="display: none;">
+                        <h3>费用明细</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>挂号费（元）</label>
+                                <input type="number" class="form-control" id="registration-fee" value="10.00" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>诊疗费（元）</label>
+                                <input type="number" class="form-control" id="consultation-fee" value="30.00" step="0.01">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>药品费（元）</label>
+                                <input type="number" class="form-control" id="medicine-fee" value="0.00" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>检查费（元）</label>
+                                <input type="number" class="form-control" id="examination-fee" value="0.00" step="0.01">
+                            </div>
+                        </div>
+                        
+                        <div class="fee-summary">
+                            <div class="summary-row">
+                                <span>总金额：</span>
+                                <strong id="total-amount">0.00</strong> 元
+                            </div>
+                            <div class="summary-row">
+                                <span>医保支付：</span>
+                                <strong id="insurance-amount">0.00</strong> 元
+                            </div>
+                            <div class="summary-row total">
+                                <span>应收金额：</span>
+                                <strong id="self-pay-amount">0.00</strong> 元
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>支付方式 <span class="required">*</span></label>
+                                <select class="form-control" id="payment-method">
+                                    <option value="现金">现金</option>
+                                    <option value="支付宝">支付宝</option>
+                                    <option value="微信">微信</option>
+                                    <option value="银行卡">银行卡</option>
+                                    <option value="医保卡">医保卡</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>收费员ID</label>
+                                <input type="number" class="form-control" id="cashier-id" value="4" placeholder="收费员ID">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions" id="payment-actions" style="display: none;">
+                        <button class="btn btn-success btn-lg" id="btn-submit-payment">
+                            <i class="fas fa-check"></i> 确认收费
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- API配置 -->
+    <script>
+        const API_BASE_URL = 'http://localhost:5000/api';
+    </script>
+    <script src="../js/common.js"></script>
+    <script src="js/reception.js"></script>
+</body>
+</html>
+

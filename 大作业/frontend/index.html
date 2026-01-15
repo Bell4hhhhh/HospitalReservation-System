@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社区医院门诊管理系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="homepage">
+    <div class="container homepage-container">
+        <!-- 标题框 -->
+        <header class="title-header">
+            <h1 class="main-title">双鸭山大学附属第一医院<br>门诊管理系统</h1>
+            <p class="subtitle">Shuangyashan University First Affiliated Hospital<br>Outpatient Management System</p>
+        </header>
+
+        <!-- Hero区域 - 图片轮播背景 -->
+        <section class="hero-section" id="heroSection">
+            <!-- 图片轮播容器 -->
+            <div class="hero-carousel">
+                <div class="carousel-slide active">
+                    <img src="images/hospital-1.jpg" 
+                         alt="现代化医院建筑" 
+                         class="hero-image">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/hospital-2.jpg" 
+                         alt="医院大厅" 
+                         class="hero-image">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/hospital-3.jpg" 
+                         alt="医疗团队" 
+                         class="hero-image">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/hospital-4.jpg" 
+                         alt="医院外景" 
+                         class="hero-image">
+                </div>
+            </div>
+            <!-- 滚动指示器 -->
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- 主要内容 -->
+        <main class="main-content">
+            <!-- 功能入口卡片 -->
+            <div class="card-container">
+                <!-- 患者端 -->
+                <div class="feature-card patient-card">
+                    <div class="card-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>患者端</h3>
+                    <p>在线预约挂号、查询就诊记录</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 网上预约挂号</li>
+                        <li><i class="fas fa-check"></i> 就诊记录查询</li>
+                        <li><i class="fas fa-check"></i> 个人信息注册</li>
+                    </ul>
+                    <a href="patient/index.html" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> 进入患者端
+                    </a>
+                </div>
+
+                <!-- 前台端 -->
+                <div class="feature-card reception-card">
+                    <div class="card-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3>前台端</h3>
+                    <p>患者登记、预约管理、收费结算</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 患者到院登记</li>
+                        <li><i class="fas fa-check"></i> 预约挂号处理</li>
+                        <li><i class="fas fa-check"></i> 缴费结算管理</li>
+                    </ul>
+                    <a href="reception/index.html" class="btn btn-success">
+                        <i class="fas fa-sign-in-alt"></i> 进入前台端
+                    </a>
+                </div>
+
+                <!-- 医生端 -->
+                <div class="feature-card doctor-card">
+                    <div class="card-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>医生端</h3>
+                    <p>诊疗记录、处方管理、排班查询</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 患者诊疗管理</li>
+                        <li><i class="fas fa-check"></i> 开具处方单</li>
+                        <li><i class="fas fa-check"></i> 查看个人排班</li>
+                    </ul>
+                    <a href="doctor/index.html" class="btn btn-info">
+                        <i class="fas fa-sign-in-alt"></i> 进入医生端
+                    </a>
+                </div>
+
+                <!-- 管理端 -->
+                <div class="feature-card admin-card">
+                    <div class="card-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>管理端</h3>
+                    <p>排班管理、统计分析、员工管理</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 医生排班管理</li>
+                        <li><i class="fas fa-check"></i> 账单查询统计</li>
+                        <li><i class="fas fa-check"></i> 员工信息管理</li>
+                    </ul>
+                    <a href="admin/index.html" class="btn btn-warning">
+                        <i class="fas fa-sign-in-alt"></i> 进入管理端
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 数据库实验考查</p>
+        </footer>
+    </div>
+
+    <!-- 首页专用JavaScript - 图片轮播 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 图片轮播功能
+            const slides = document.querySelectorAll('.carousel-slide');
+            if (slides.length > 0) {
+                let currentSlide = 0;
+                
+                setInterval(() => {
+                    slides[currentSlide].classList.remove('active');
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    slides[currentSlide].classList.add('active');
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
+
